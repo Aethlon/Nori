@@ -1,0 +1,42 @@
+name: Create Release
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Release version (e.g. 0.1.0)'
+        required: true
+        default: '0.1.0'
+
+permissions:
+  contents: write
+
+jobs:
+  create-release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Create Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v${{ github.event.inputs.version }}
+          name: nori v${{ github.event.inputs.version }}
+          body: |
+            ## Nori v${{ github.event.inputs.version }}
+
+            ### Downloads
+
+            | Platform | File |
+            |----------|------|
+            | Windows (Installer) | `nori_${{ github.event.inputs.version }}_x64-setup.exe` |
+            | Windows (MSI) | `nori_${{ github.event.inputs.version }}_x64_en-US.msi` |
+            | macOS (Universal) | `nori_${{ github.event.inputs.version }}_universal.dmg` |
+            | Linux (AppImage) | `nori_${{ github.event.inputs.version }}_amd64.AppImage` |
+            | Linux (deb) | `nori_${{ github.event.inputs.version }}_amd64.deb` |
+
+            ---
+            Free to use. Premium features coming soon.
+          draft: true
+          prerelease: false
